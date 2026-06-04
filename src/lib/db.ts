@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import fs from "fs";
 import path from "path";
 
-const DB_DIR = path.join(process.cwd(), "data");
+const DB_DIR = process.env.SQLITE_DATA_DIR ?? path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "auth.db");
 
 let db: Database.Database | null = null;

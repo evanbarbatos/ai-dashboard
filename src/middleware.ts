@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getTokenFromCookie, verifySessionToken } from "@/lib/session";
 
-const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout"];
+const PUBLIC_PATHS = ["/login", "/api/health", "/api/auth/login", "/api/auth/logout"];
 
 async function hasValidSession(request: NextRequest): Promise<boolean> {
   const token = getTokenFromCookie(request.headers.get("cookie"));

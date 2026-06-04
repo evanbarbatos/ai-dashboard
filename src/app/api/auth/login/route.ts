@@ -25,7 +25,8 @@ export async function POST(request: Request) {
         },
       },
     );
-  } catch {
+  } catch (error) {
+    console.error("[api/auth/login]", error);
     return NextResponse.json({ error: "Login failed." }, { status: 500 });
   }
 }

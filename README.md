@@ -522,6 +522,28 @@ If OpenAI routing is enabled, some of these may be mapped to the nearest support
 5. Update the **Live Demo** section at the top of this README with the deployed URL.
 6. Provide test credentials to reviewers: `demo` / `spaceship2025`.
 
+## Deployment (Railway)
+
+Railway does **not** read your local `.env` file. You must set variables in the service **Variables** tab (or `railway variables`).
+
+| Variable | Required | Notes |
+|----------|----------|--------|
+| `AUTH_SECRET` | **Yes** | Long random string (32+ chars). Login returns **500** if missing in production. |
+| `AUTH_DEFAULT_USER` | Recommended | Default `demo` |
+| `AUTH_DEFAULT_PASSWORD` | Recommended | Default `spaceship2025` |
+| `OPENAI_API_KEY` | Optional | Enables LLM routing |
+| `SQLITE_DATA_DIR` | Optional | Writable directory for `auth.db` (e.g. mount a Railway volume at `/data` and set `/data`) |
+
+After deploy, verify configuration:
+
+```bash
+curl -sS https://YOUR-APP.up.railway.app/api/health
+```
+
+Expect `"ok": true` and `"authSecretSet": true`. If `authSecretSet` is false, add `AUTH_SECRET` and redeploy.
+
+Build command: `npm run build` — Start command: `npm run start` (or `next start -p $PORT` if Railway sets `PORT`).
+
 ---
 
 ## Project Structure
