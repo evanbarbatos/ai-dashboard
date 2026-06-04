@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Production build
+build/
+dist/
+
+# Environment (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# SQLite auth database (auto-created on first login)
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+e2e/.auth/
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing & coverage
+coverage/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / editors
+.idea/
+*.swp
+*.swo
+*~
+
+# Optional local tooling
+.turbo
+*.pem
